@@ -1,174 +1,142 @@
-# 仓库管理系统 (WMS) - Flutter 应用
+# WMS - 仓储管理系统
 
-这是一个使用 Flutter 3.19.6 开发的现代化仓库管理系统，支持多平台（Android, iOS, Web, Windows, macOS, Linux）。
+基于 Flutter 3.19.6 开发的现代化仓储管理系统。
 
 ## 功能特性
 
 ### 核心功能
-- **仪表盘**: 实时显示关键指标和统计数据
-- **库存管理**: 完整的库存物品管理与搜索功能
-- **移动管理**: 入库和出库操作管理
-- **库存调整**: 库存调整和更正功能
-- **扫描功能**: 模拟扫描二维码进行移动操作
+- **首页仪表板** - 实时查看库存概览、流转状态、分类分布
+- **库存管理** - 完整的库存列表、详情查看、库存调整
+- **流转管理** - 入库、出库、库存调整单据管理
+- **扫码功能** - 模拟扫码入库/出库操作（无需真实摄像头）
+- **个人设置** - 用户信息管理、主题切换
 
-### 用户功能
-- **个人信息管理**: 编辑个人资料和设置
-- **主题切换**: 深色/浅色模式和工业主题切换
-- **多语言支持**: 简体中文和英文支持
-- **搜索功能**: 高级搜索和过滤功能
+### 设计特点
+- Material 3 设计语言
+- 工业风格与现代风格主题切换
+- 支持浅色/深色/跟随系统模式
+- 完全中文化界面
+- 底部导航栏设计
+- 响应式布局
 
 ## 技术栈
 
-- **Flutter 3.19.6**
-- **Dart 3.3.4**
-- **Material 3** 设计语言
-- **Provider** 状态管理
-- **Mock Data** 模拟数据
-
-## 安装与运行
-
-### 先决条件
-- Flutter SDK 3.19.6
-- Dart SDK 3.3.4
-- Android Studio / Xcode (用于移动开发)
-- Visual Studio Code (推荐)
-
-### 运行应用
-
-```bash
-# 克隆仓库
-git clone https://github.com/your-repo/wmsapp2.git
-
-# 进入项目目录
-cd wmsapp2
-
-# 安装依赖
-flutter pub get
-
-# 运行应用
-flutter run
-```
-
-### 构建应用
-
-```bash
-# 构建 Android APK
-flutter build apk
-
-# 构建 iOS IPA
-flutter build ios
-
-# 构建 Web 应用
-flutter build web
-
-# 构建 Windows 应用
-flutter build windows
-
-# 构建 macOS 应用
-flutter build macos
-
-# 构建 Linux 应用
-flutter build linux
-```
+- **Flutter**: 3.19.6
+- **Dart**: SDK >=3.3.4 <4.0.0
+- **状态管理**: Provider
+- **本地存储**: SharedPreferences
+- **UI组件**: Material 3
 
 ## 项目结构
 
 ```
 lib/
-├── main.dart                  # 主入口文件
-├── models/                    # 数据模型
-│   ├── inventory_item.dart     # 库存物品模型
-│   ├── movement.dart           # 移动单据模型
-│   ├── adjustment.dart         # 调整单据模型
-│   ├── user.dart               # 用户模型
-│   └── dashboard_stats.dart    # 仪表盘统计模型
-├── mock_data/                 # 模拟数据
-│   ├── inventory_mock.dart     # 模拟库存数据
-│   ├── movement_mock.dart      # 模拟移动数据
-│   ├── adjustment_mock.dart    # 模拟调整数据
-│   ├── user_mock.dart          # 模拟用户数据
-│   └── dashboard_mock.dart     # 模拟仪表盘数据
-├── screens/                   # 界面屏幕
-│   ├── main_screen.dart        # 主屏幕（底部导航）
-│   ├── dashboard_screen.dart   # 仪表盘屏幕
-│   ├── inventory_screen.dart   # 库存列表屏幕
-│   ├── inventory_detail_screen.dart # 库存详情屏幕
-│   ├── movement_screen.dart    # 移动列表屏幕
-│   ├── movement_detail_screen.dart # 移动详情屏幕
-│   ├── scan_movement_screen.dart # 扫描移动屏幕
-│   ├── adjustment_screen.dart  # 调整列表屏幕
-│   ├── adjustment_detail_screen.dart # 调整详情屏幕
-│   ├── settings_screen.dart    # 设置屏幕
-│   └── widgets/               # 自定义组件
-│       ├── dashboard_stats_card.dart # 仪表盘统计卡片
-│       ├── recent_movements.dart # 最近移动组件
-│       └── low_stock_items.dart # 低库存物品组件
-├── services/                  # 服务层
-│   └── app_state.dart          # 应用状态管理
-├── themes/                    # 主题配置
-│   └── app_themes.dart         # 应用主题定义
-└── utils/                     # 工具类
+├── main.dart                      # 应用入口
+├── models/                        # 数据模型
+│   ├── inventory_item.dart        # 库存项模型
+│   ├── movement.dart              # 流转记录模型
+│   ├── user.dart                  # 用户模型
+│   └── mock_data.dart             # 模拟数据
+├── providers/                     # 状态管理
+│   ├── theme_provider.dart        # 主题管理
+│   ├── inventory_provider.dart    # 库存管理
+│   ├── movement_provider.dart     # 流转管理
+│   └── user_provider.dart         # 用户管理
+├── screens/                       # 页面
+│   ├── dashboard_screen.dart      # 首页
+│   ├── inventory_screen.dart      # 库存列表
+│   ├── inventory_detail_screen.dart  # 库存详情
+│   ├── movement_screen.dart       # 流转管理
+│   ├── movement_detail_screen.dart  # 流转详情
+│   ├── scan_screen.dart           # 扫码页面
+│   └── settings_screen.dart       # 设置页面
+└── widgets/                       # 通用组件
+    └── loading_indicator.dart     # 加载指示器
 ```
 
-## 主题设计
+## 使用说明
 
-应用提供三种主题选择：
+### 安装依赖
 
-1. **浅色主题**: 现代化 Material 3 设计
-2. **深色主题**: 适合夜间使用
-3. **工业主题**: 模拟工业环境的界面风格
+```bash
+flutter pub get
+```
+
+### 运行应用
+
+```bash
+flutter run
+```
+
+### 主要功能操作
+
+#### 1. 库存管理
+- 在"库存"标签页查看所有库存项
+- 使用顶部搜索框按 SKU/名称/库位搜索
+- 点击库存项查看详细信息
+- 在详情页进行库存增减操作
+
+#### 2. 流转管理
+- 在"流转"标签页管理入库/出库/调整单据
+- 通过标签页切换不同类型
+- 点击单据查看详情
+- 支持完成或取消待处理单据
+
+#### 3. 扫码操作
+- 在"扫码"标签页进行模拟扫码
+- 支持手动输入单号
+- 点击扫描图标模拟扫码
+- 从最近单号列表快速选择
+- 快捷生成新入库/出库单号
+
+#### 4. 个人设置
+- 在"设置"标签页管理个人信息
+- 编辑姓名、电话、职位、所属仓库
+- 切换工业/现代主题风格
+- 设置浅色/深色/跟随系统外观
+
+## 数据说明
+
+### 模拟数据
+应用使用模拟数据进行演示，包括：
+- 15个库存项（涵盖不同分类）
+- 20条流转记录
+- 1个示例用户
+
+所有数据在应用启动时自动加载，存储在内存中，应用关闭后不会保存。
+
+## 主题定制
+
+### 工业风格
+- 蓝色主色调 (#2196F3)
+- 强调专业和效率
+- 适合仓储环境使用
+
+### 现代风格
+- 紫色主色调 (#6750A4)
+- 更加时尚和个性化
+- 符合现代应用设计趋势
 
 ## 本地化
 
-应用完全支持简体中文，包括：
-- 所有 UI 文本
-- 日期和时间格式
-- 数字和货币格式
-- 中国本地化的设计元素
+应用完全支持简体中文，所有文本均为中文显示。日期格式符合中国习惯（YYYY-MM-DD）。
 
-## 依赖项
+## 注意事项
 
-主要依赖项包括：
-- `flutter`: Flutter SDK
-- `cupertino_icons`: iOS 风格图标
-- `provider`: 状态管理
-- `intl`: 国际化支持
-- `shared_preferences`: 本地存储
-- `qr_flutter`: QR 码生成
-- `flutter_barcode_scanner`: 条码扫描
+1. 本项目为演示应用，数据仅保存在内存中
+2. 扫码功能为模拟实现，不使用真实摄像头
+3. 联机功能暂未实现，所有操作为本地演示
 
-## 贡献指南
+## 版本信息
 
-欢迎贡献代码！请遵循以下步骤：
+- 当前版本: 1.0.0
+- Flutter 版本: 3.19.6
+- 构建号: 1
 
-1. Fork 项目
-2. 创建您的功能分支 (`git checkout -b feature/your-feature`)
-3. 提交您的更改 (`git commit -am 'Add some feature'`)
-4. 推送到分支 (`git push origin feature/your-feature`)
-5. 创建 Pull Request
+## 开发者信息
+
+本系统专为仓储管理场景设计，提供简洁高效的操作体验。
 
 ## 许可证
 
-本项目采用 MIT 许可证 - 详情请见 LICENSE 文件。
-
-## 联系方式
-
-如有任何问题或建议，请联系：
-- 开发团队: wms-developers@company.com
-- 技术支持: wms-support@company.com
-
-## 截图
-
-![Dashboard Screen](screenshots/dashboard.png)
-![Inventory Screen](screenshots/inventory.png)
-![Movement Screen](screenshots/movement.png)
-![Settings Screen](screenshots/settings.png)
-
-## 未来计划
-
-- 实时数据同步
-- 条码扫描集成
-- 高级报表和分析
-- 多仓库支持
-- 角色和权限管理
-- 移动设备优化
+本项目仅供学习和演示使用。
