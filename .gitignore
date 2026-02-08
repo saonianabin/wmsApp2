@@ -90,3 +90,4 @@ build/
 *.swp
 *.swo
 *.lock
+flutter/
