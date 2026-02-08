@@ -1,0 +1,92 @@
+# Flutter/Dart
+**/*.dart
+**/*.dart.js
+**/*.dart.js.map
+**/*.jks
+**/*.keystore
+**/*.p12
+**/*.p8
+**/*.mobileprovision
+**/*.cer
+**/*.pem
+**/*.ppk
+
+# Android
+**/android/**/gradle-wrapper.jar
+**/android/.gradle
+**/android/captures
+**/android/gradlew
+**/android/gradlew.bat
+**/android/local.properties
+**/android/**/GeneratedPluginRegistrant.java
+
+# iOS
+**/ios/**/*.mode1v3
+**/ios/**/*.mode2v3
+**/ios/**/*.moved-aside
+**/ios/**/*.pbxuser
+**/ios/**/*.perspectivev3
+**/ios/**/*sync
+**/ios/**/.sconsign.dblite
+**/ios/**/.tags*
+
+# macOS
+**/macos/**/*.mode1v3
+**/macos/**/*.mode2v3
+**/macos/**/*.moved-aside
+**/macos/**/*.pbxuser
+**/macos/**/*.perspectivev3
+**/macos/**/*sync
+**/macos/**/.sconsign.dblite
+**/macos/**/.tags*
+
+# Windows
+**/windows/**/*.user
+
+# Linux
+**/linux/**/*.user
+
+# Web
+**/web/**/*.lock
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Build
+build/
+**/build/
+
+# Logs
+**/*.log
+
+# Dependencies
+**/.packages
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+
+# Environment
+.env
+.env.local
+.env*.local
+
+# Dart
+.dart_tool/
+.artifacts/
+
+# Flutter
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+
+# VS Code
+.vscode/
+
+# Other
+.DS_Store
+*.swp
+*.swo
+*.lock
