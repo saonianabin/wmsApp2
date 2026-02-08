@@ -91,3 +91,4 @@ build/
 *.swo
 *.lock
 flutter/
+flutter_linux_3.19.6-stable.tar.xz
